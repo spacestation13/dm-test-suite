@@ -1,6 +1,7 @@
 name: BYOND unit tests
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [master]
   push:
@@ -63,7 +64,7 @@ jobs:
         run: ./tools/ci/discord_report.sh          
 
       - name: Notify Discord
-        if: ${{ always() && github.event.client_payload.fromupdate == 'true' }}
+        if: ${{ always() && (github.event_name == 'workflow_dispatch' || github.event.client_payload.fromupdate == 'true') }}
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           BYONDCORD_WEBHOOK_URL: ${{ secrets.BYONDCORD_WEBHOOK_URL }}
